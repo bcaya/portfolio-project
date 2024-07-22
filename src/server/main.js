@@ -46,7 +46,7 @@ const fetchData = async (url, headers) => {
 
 // Fetch records with Axios and cache results
 app.get('/api/records', async (req, res) => {
-  const url = `https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?token=${process.env.API_KEY}per_page=75`;
+  const url = `https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?token=${process.env.API_KEY}per_page=50`;
   try {
     const data = await fetchData(url, {
       'Content-Type': 'application/x-www-form-urlencoded',
