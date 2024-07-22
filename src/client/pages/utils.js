@@ -5,7 +5,7 @@ const baseUrl = import.meta.env.VITE_REACT_APP_API_URL;
 export const fetchFromDiscogs = async (endpoint, params) => {
     
   try {
-      const response = await axios.get(`/records`, {
+      const response = await axios.get(`/api/records`, {
           params: params,
       });
       return response;
@@ -17,7 +17,7 @@ export const fetchFromDiscogs = async (endpoint, params) => {
 
 export async function fetchReleaseData(endpoint ="") {
     try {
-        const response = await axios.get(`/records/${endpoint}`);
+        const response = await axios.get(`/api/records/${endpoint}`);
         return response.data;
     } catch (error) {
         console.error("Error fetching data from Discogs API:", error);

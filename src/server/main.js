@@ -7,7 +7,7 @@ const app = express();
 const getOAuthHeader = () => {
   return `OAuth oauth_consumer_key="${process.env.API_KEY}",oauth_token="${process.env.API_TOKEN}",oauth_signature_method="PLAINTEXT",oauth_timestamp="${Math.floor(Date.now() / 1000)}",oauth_nonce="${crypto.randomBytes(16).toString('hex')}",oauth_version="1.0",oauth_signature="${process.env.OAUTH_SIGNATURE}"`;
 };
-app.get('/records', async (req, res) => {
+app.get('/api/records', async (req, res) => {
   try {
     const response = await axios.get('https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?per_page=100', {
       headers: {
@@ -24,7 +24,7 @@ app.get('/records', async (req, res) => {
   }
 });
 
-app.get(`/records/:id`, async (req, res) => {
+app.get(`/api/records/:id`, async (req, res) => {
   try {
     const response = await axios.get(`https://api.discogs.com/releases/${req.params.id}`, {
       headers: {
