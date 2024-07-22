@@ -17,7 +17,7 @@ export const fetchFromDiscogs = async (endpoint, params) => {
 
 export async function fetchReleaseData(endpoint ="") {
     try {
-        const response = await axios.get(`${baseUrl}/api/records/${endpoint}`);
+        const response = await axios.get(`/records/${endpoint}`);
         return response.data;
     } catch (error) {
         console.error("Error fetching data from Discogs API:", error);
