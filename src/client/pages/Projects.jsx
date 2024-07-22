@@ -48,9 +48,12 @@ export default function Projects(){
         </box-l>
           <box-l>
             <stack-l>
+       
+            <Link to="https://dashing-genie-f71801.netlify.app/" target="_blank">
             <frame-l ratio="1:1">
               <img src="/React_Components.png" alt="image of React component Library project "/>
             </frame-l>
+            </Link>
             <cluster-l>
               <p>React</p>
               <p>React Reusable Components</p>
@@ -58,7 +61,9 @@ export default function Projects(){
             
               <p>Flask</p>
             </cluster-l>
+            <Link to="https://dashing-genie-f71801.netlify.app/" target="_blank">
             <h3>React Component Library</h3>
+            </Link>
             <p>To practice React and Reusable components as well as CSS styling, I made this reusable component library that enables you to create great looking websites quickly!</p>
             </stack-l>
           

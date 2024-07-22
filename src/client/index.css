@@ -206,6 +206,10 @@ a {
     color:var(--color-light) !important;
     text-decoration: underline solid var(--color-accent);
   }
+  
+  .separator a{
+    color:var(--color-pink);
+  }
   a:hover {
     color: var(--color-pink);
   }
