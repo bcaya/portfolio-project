@@ -9,7 +9,7 @@ const getOAuthHeader = () => {
 };
 app.get('/records', async (req, res) => {
   try {
-    const response = await axios.get('https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases', {
+    const response = await axios.get('https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases&limit=100', {
       headers: {
          'Content-Type': 'application/x-www-form-urlencoded',
   'Cross-Origin-Resource-Policy': 'cross-origin',
