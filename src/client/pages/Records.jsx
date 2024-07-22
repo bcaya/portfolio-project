@@ -102,7 +102,7 @@ return(
                       id: record.basic_information.id
               }}>
         <div className="record-image">
-        <frame-l ratio="1:1"><img src={record.basic_information.cover_image} alt={record.basic_information.title}/></frame-l>
+        <frame-l ratio="1:1"><img crossorigin='anonymous' src={record.basic_information.cover_image} alt={record.basic_information.title}/></frame-l>
         </div>
         <stack-l className="record-text" space="var(--s-5)">
         <span className="record-title">{record.basic_information.title}</span>
