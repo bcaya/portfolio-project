@@ -4,7 +4,7 @@ import '../../../public/StylesMain'
 
 export default function Projects(){
   return(
-    <box-l borderWidth="0" padding="var(--s3)" id="projects">
+    <box-l borderWidth="0" padding="var(--s2)" id="projects">
       <h2>#projects</h2>
       <grid-l  min="calc(var(--measure) / 2)">
         <box-l>
@@ -24,26 +24,6 @@ export default function Projects(){
           </cluster-l>
           <Link to="/records" className="projects"> <h3>My Discogs Collection</h3></Link>
           <p>Using the React, Vite, React-Router-Dom and the Discogs API to display my vinyl collection. I utilized routes, added search functionality and set up a backend Express server for making API calls. This was a super fun project! Guide on how I made this coming soon.</p>
-          </stack-l>
-        </box-l>
-        <box-l>
-          
-          <stack-l>
-      
-          <frame-l ratio="1:1">
-            <img src="src/client/assets/ProjectPlaceholder.png" alt="image of " />
-          </frame-l>
-          <cluster-l>
-            <p>HTML</p>
-            <p>responsive CSS</p>
-            <p>React</p>
-            <p>Javascript</p>
-            <p>Express</p>
-            <p>Axios</p>
-          </cluster-l>
-          <h3>My Discogs Collection</h3>
-          <p>Using the React, Vite, React-Router-Dom and the Discogs API to display my vinyl collection. I utilized routes, added search functionality and set up a backend Express server for making API calls. This was a super fun project! Guide on how I made this coming soon.</p>
-         
           </stack-l>
         </box-l>
           <box-l>

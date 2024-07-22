@@ -203,7 +203,7 @@ input[type=text]:focus-visible, select:focus {
     background-color: var(--color-dark);
   }
 a {
-    color:var(--color-light) !important;
+    color:var(--color-light);
     text-decoration: underline solid var(--color-accent);
   }
   
