@@ -3,8 +3,9 @@ import ViteExpress from "vite-express";
 import { createClient } from "redis";
 import axios from "axios";
 import crypto from 'node:crypto'
+import cors from 'cors'
 const app = express();
-
+app.use(cors());
 const getOAuthHeader = () => {
   return `OAuth oauth_consumer_key="${process.env.API_KEY}",oauth_token="${process.env.API_TOKEN}",oauth_signature_method="PLAINTEXT",oauth_timestamp="${Math.floor(Date.now() / 1000)}",oauth_nonce="${crypto.randomBytes(16).toString('hex')}",oauth_version="1.0",oauth_signature="${process.env.OAUTH_SIGNATURE}"`;
 };
@@ -29,6 +30,8 @@ const fetchData = async (url, headers) => {
   const cached = await redisClient.get(cacheKey);
 
   if (cached) {
+    console.log(`Cache hit for URL: ${url}`);
+
     return JSON.parse(cached);
   }
 
@@ -43,7 +46,7 @@ const fetchData = async (url, headers) => {
 
 // Fetch records with Axios and cache results
 app.get('/api/records', async (req, res) => {
-  const url = 'https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?per_page=75';
+  const url = `https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?token=${process.env.API_KEY}per_page=75`;
   try {
     const data = await fetchData(url, {
       'Content-Type': 'application/x-www-form-urlencoded',
