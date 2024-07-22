@@ -3,13 +3,13 @@ import ViteExpress from "vite-express";
 import axios from "axios";
 import crypto from 'node:crypto'
 const app = express();
-ViteExpress.config({ mode: "production" })
+
 const getOAuthHeader = () => {
   return `OAuth oauth_consumer_key="${process.env.API_KEY}",oauth_token="${process.env.API_TOKEN}",oauth_signature_method="PLAINTEXT",oauth_timestamp="${Math.floor(Date.now() / 1000)}",oauth_nonce="${crypto.randomBytes(16).toString('hex')}",oauth_version="1.0",oauth_signature="${process.env.OAUTH_SIGNATURE}"`;
 };
 app.get('/records', async (req, res) => {
   try {
-    const response = await axios.get('https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases&limit=100', {
+    const response = await axios.get('https://api.discogs.com/users/ghostly64/collection/folders/7261507/releases?per_page=100', {
       headers: {
          'Content-Type': 'application/x-www-form-urlencoded',
   'Cross-Origin-Resource-Policy': 'cross-origin',
