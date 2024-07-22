@@ -10,7 +10,7 @@ const getOAuthHeader = () => {
 };
 
 const redisClient = createClient({
-    password: `"${process.env.REDIS_KEY}"`,
+    password: `${process.env.REDIS_KEY}`,
     socket: {
         host: 'redis-14236.c1.us-west-2-2.ec2.redns.redis-cloud.com',
         port: 14236
