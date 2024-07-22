@@ -10,6 +10,11 @@ export default function Records(){
   const [filteredRecords, setFilteredRecords] = React.useState([]);
   const [loading, setLoading] = React.useState(null)
   const [query, setQuery] = React.useState('');
+
+;
+
+// Use proxyUrl in your frontend to load the image
+<img src={proxyUrl} alt="Discogs Image" />
   React.useEffect(() => {
   
     async function loadRecords(){
@@ -63,6 +68,10 @@ function sortRecords(option) {
   }
   setFilteredRecords(sortedRecords);
 }
+const getProxyImageUrl = (imageUrl) => {
+  return `https://www.bobbycaya.com/proxy-image?url=${encodeURIComponent(imageUrl)}`;
+};
+
 return(
 <box-l  borderWidth="0">
   <stack-l space="var(--s-5)">
@@ -102,7 +111,7 @@ return(
                       id: record.basic_information.id
               }}>
         <div className="record-image">
-        <frame-l ratio="1:1"><img crossorigin='anonymous' src={record.basic_information.cover_image} alt={record.basic_information.title}/></frame-l>
+        <frame-l ratio="1:1"><img crossorigin='anonymous' src={getProxyImageUrl(record.basic_information.cover_image)} alt={record.basic_information.title}/></frame-l>
         </div>
         <stack-l className="record-text" space="var(--s-5)">
         <span className="record-title">{record.basic_information.title}</span>

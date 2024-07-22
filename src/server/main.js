@@ -40,6 +40,26 @@ app.get(`/api/records/:id`, async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch data from Discogs' });
   }
 });
+
+app.get('/proxy-image', async (req, res) => {
+  const { url } = req.query;
+
+  if (!url) {
+    return res.status(400).send('No URL provided');
+  }
+
+  try {
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    const contentType = response.headers['content-type'];
+
+    res.set('Content-Type', contentType);
+    res.set('Access-Control-Allow-Origin', '*');
+    res.send(response.data);
+  } catch (error) {
+    console.error('Error proxying image:', error);
+    res.status(500).send('Failed to proxy image');
+  }
+});
 app.get(`/api/lastfm`, async(req,res) => {
    // Loads recently played tracks
    const {data: recentTracksData} = await axios.get(
