@@ -10,16 +10,16 @@ const getOAuthHeader = () => {
 };
 
 const redisClient = createClient({
-    password: `${process.env.REDIS_KEY}`,
+  password: `${process.env.REDIS_KEY}`,
     socket: {
-        host: 'redis-14236.c1.us-west-2-2.ec2.redns.redis-cloud.com',
-        port: 14236
+        host: 'redis-15116.c1.us-west-2-2.ec2.redns.redis-cloud.com',
+        port: 15116
     }
 });
 // Connect to Redis
 await redisClient.connect();
 
-const CACHE_DURATION = 60 * 1000; // Cache duration in milliseconds (e.g., 60 seconds)
+const CACHE_DURATION = 600 * 1000; // Cache duration in milliseconds (e.g., 60 seconds)
 
 const fetchData = async (url, headers) => {
   const cacheKey = url;
