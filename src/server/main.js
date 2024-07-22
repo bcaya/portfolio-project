@@ -10,12 +10,15 @@ const getOAuthHeader = () => {
 };
 
 const redisClient = createClient({
-  password: `${process.env.REDIS_KEY}`,
+  password: process.env.REDIS_KEY,
     socket: {
         host: 'redis-15116.c1.us-west-2-2.ec2.redns.redis-cloud.com',
         port: 15116
     }
 });
+
+redisClient.on('error', (err) => console.error('Redis Client Error', err));
+
 // Connect to Redis
 await redisClient.connect();
 
