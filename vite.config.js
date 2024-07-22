@@ -8,6 +8,7 @@ export default defineConfig({ plugins: [react()],
 
       API_KEY: process.env.API_KEY,
       API_TOKEN: process.env.API_TOKEN,
-      OAUTH_SIGNATURE: process.env.OAUTH_SIGNATURE
+      OAUTH_SIGNATURE: process.env.OAUTH_SIGNATURE,
+      REDIS_KEY: process.env.REDIS_KEY
     }}
 });
