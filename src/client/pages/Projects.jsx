@@ -29,22 +29,21 @@ export default function Projects(){
           <box-l>
             <stack-l>
        
-            <Link to="https://dashing-genie-f71801.netlify.app/" target="_blank">
+            <Link to="https://observablehq.com/@bobby-works/national-park-visit-tracker-in-watercolor" target="_blank">
             <frame-l ratio="1:1">
-              <img src="/React_Components.png" alt="image of React component Library project "/>
+              <img src="/map-project.png" alt="image of US Map project "/>
             </frame-l>
             </Link>
             <cluster-l>
-              <p>React</p>
-              <p>React Reusable Components</p>
-              <p>CSS</p>
-            
-              <p>Flask</p>
+              <p>Javascript</p>
+              <p>Topojson</p>
+              <p>Data Visualization</p>
+              <p>External Data Source</p>
             </cluster-l>
-            <Link to="https://dashing-genie-f71801.netlify.app/" target="_blank">
-            <h3>React Component Library</h3>
+            <Link to="https://observablehq.com/@bobby-works/national-park-visit-tracker-in-watercolor" target="_blank">
+            <h3>National Parks Map Tracker</h3>
             </Link>
-            <p>To practice React and Reusable components as well as CSS styling, I made this reusable component library that enables you to create great looking websites quickly!</p>
+            <p>I encountered a really cool watercolor map project and I expaned on it by making it a national parks visit tracker to visualize the data in a new way</p>
             </stack-l>
           
           </box-l>
