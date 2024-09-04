@@ -15,8 +15,8 @@ export default function Home(){
       <stack-l space="var(--s5)">
       <center-l andText="true">
         <box-l id="landing-page" borderWidth="0">
-        <h1>My name is Bobby, I am a <span>Full-Stack Developer</span></h1>
-        <p className="home-paragraph">Creating responsive and accessible websites. With a background in web development and a passion for coding and tinkering, I specialize in building dynamic, high-performance applications. View my <a href="#projects">projects</a> for more info!</p>
+        <h1>My name is Bobby, I am a <span>Business Analyst</span></h1>
+        <p className="home-paragraph">Creating easy to read and visually striking charts that enable teams to make informed decisions. With a background in web development and a passion for coding and tinkering, I specialize in building visually appealing charts and pride myself in being able to be a liason between teams. View my <a href="#projects">projects</a> for more info!</p>
         </box-l>
           </center-l> 
         <box-l borderWidth="0" className="home-container">
