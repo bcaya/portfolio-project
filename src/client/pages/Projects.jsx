@@ -36,7 +36,7 @@ export default function Projects(){
             </Link>
             <cluster-l>
               <p>Javascript</p>
-              <p>Topojson</p>
+              <p>JSON</p>
               <p>Data Visualization</p>
               <p>External Data Source</p>
             </cluster-l>
