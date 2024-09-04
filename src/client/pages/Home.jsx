@@ -16,7 +16,7 @@ export default function Home(){
       <center-l andText="true">
         <box-l id="landing-page" borderWidth="0">
         <h1>My name is Bobby, I am a <span>Business Analyst</span></h1>
-        <p className="home-paragraph">Creating easy to read and visually striking charts that enable teams to make informed decisions. With a background in web development and a passion for coding and tinkering, I specialize in building visually appealing charts and pride myself in being able to be a liason between teams. View my <a href="#projects">projects</a> for more info!</p>
+        <p className="home-paragraph">Creating easy to read and visually striking charts that enable teams to make data-driven decisions. With a background in web development and love for all things data and tinkering, I specialize in building visually appealing charts and being able to enable the sucess of any team I am a part of. View some of my <a href="#projects">projects</a> for more info!</p>
         </box-l>
           </center-l> 
         <box-l borderWidth="0" className="home-container">

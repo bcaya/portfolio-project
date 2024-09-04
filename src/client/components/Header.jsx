@@ -16,7 +16,7 @@ export default function Header() {
         <cluster-l justify="space-around" align="center">
         <box-l borderWidth="0" className="logo">
         <Link className="site-logo" to="/">
-              Bobby.Works
+              Bobby.Caya
             </Link>
         </box-l>
         <box-l borderWidth="0">
