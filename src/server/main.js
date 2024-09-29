@@ -78,18 +78,6 @@ app.get('/api/records/:id', async (req, res) => {
   }
 });
 
-// Fetch Last.fm data with Axios and cache results
-app.get('/api/lastfm', async (req, res) => {
-  const url = 'https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=cosmos_ghost&api_key=feac3c66b49820bcd0d4f40b4338b913&format=json';
-  try {
-    const data = await fetchData(url);
-    res.json({ recentTracks: data?.recenttracks?.track });
-  } catch (error) {
-    console.error('Error fetching Last.fm data:', error);
-    res.status(500).json({ error: 'Failed to fetch data from Last.fm' });
-  }
-});
-
 ViteExpress.listen(app, 3000, () => {
   console.log("Server is listening on port 3000...");
 });
