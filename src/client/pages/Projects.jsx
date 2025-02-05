@@ -28,7 +28,6 @@ export default function Projects(){
         </box-l>
           <box-l>
             <stack-l>
-       
             <Link to="https://observablehq.com/@bobby-works/national-park-visit-tracker-in-watercolor" target="_blank">
             <frame-l ratio="1:1">
               <img src="/map-project.png" alt="image of US Map project "/>
@@ -45,7 +44,25 @@ export default function Projects(){
             </Link>
             <p>I encountered a really cool watercolor map project and I expaned on it by making it a national parks visit tracker to visualize the data in a new way</p>
             </stack-l>
-          
+          </box-l>
+          <box-l>
+            <stack-l>
+            <Link to="https://www.kaggle.com/code/bobbycaya/case-study-cyclistic-bike-share" target="_blank">
+            <frame-l ratio="1:1">
+              <img src="/cyclistic-cover.png" alt="Cover of Case Study"/>
+            </frame-l>
+            </Link>
+            <cluster-l>
+              <box-l>Data Analysis</box-l>
+              <box-l>R Programming Language</box-l>
+              <box-l>Data Visualization</box-l>
+              <box-l>Data Cleaning</box-l>
+            </cluster-l>
+            <Link to="https://www.kaggle.com/code/bobbycaya/case-study-cyclistic-bike-share" target="_blank">
+            <h3>Cyclistic Case Study</h3>
+            </Link>
+            <p>In this project, I analyzed large-scale bike share data to uncover usage trends and rider behaviors. Using R, I cleaned and transformed multiple CSV datasets, ensuring data integrity before conducting exploratory analysis. I created data visualizations to illustrate key insights, including peak usage times, member vs. casual rider patterns, and trip duration trends. The findings were compiled into a presentation and shared on Kaggle for further exploration.</p>
+            </stack-l>
           </box-l>
         </grid-l> 
     </box-l>
