@@ -15,8 +15,11 @@ export default function Home(){
       <stack-l space="var(--s5)">
       <center-l andText="true">
         <box-l id="landing-page" borderWidth="0">
-        <h1>My name is Bobby, I am a <span>Data Analyst</span></h1>
-        <p className="home-paragraph">Creating easy to read and visually striking charts that enable teams to make data-driven decisions. With a background in web development and love for all things data and tinkering, I specialize in building visually appealing charts and being able to enable the sucess of any team I am a part of. View some of my <a href="#projects">projects</a> for more info!</p>
+        <h1>My name is Bobby, I am a <span>Brand and Compliance Specialist</span></h1>
+        <p className="home-paragraph">Safeguarding Your Brand at Every Step
+Brand compliance isn’t just about checking boxes—it’s about protecting the trust that makes your business thrive. I bring years of experience in intellectual property enforcement, risk management, and compliance operations to help brands navigate today’s complex marketplace.
+I’ve worked on everything from building dashboards that track thousands of sellers across global platforms to designing rules and frameworks that prevent counterfeit listings before they reach customers. My approach combines data-driven insights with practical compliance strategies, ensuring businesses stay protected while keeping operations smooth.
+Whether it’s reducing risk, streamlining compliance workflows, or strengthening brand integrity, I focus on solutions that give teams the confidence to grow without hesitation. With the right guardrails in place, brands can move faster, smarter, and safer.</p>
         </box-l>
           </center-l> 
         <box-l borderWidth="0" className="home-container">
