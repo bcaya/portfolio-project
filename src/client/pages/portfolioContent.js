@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Bobby Caya',
   role: 'Telecom Engineer',
-  portrait: { src: '/reel_image3_3x.jpg', alt: 'Portrait of Bobby Caya' },
+  portrait: { src: '/reel_image5_3x.jpg', alt: 'Bobby Caya on a rocky coast' },
 }
 
 // To add a photo, put it in public/ and add its URL and alt text here.
@@ -10,8 +10,8 @@ export const photos = [
   { src: '/reel_image7_3x.jpg', alt: 'At Bryce Canyon' },
   { src: '/reel_image1_3x.jpg', alt: 'The Wendover Will sign' },
   { src: '/reel_image6_3x.jpg', alt: 'Illustration of a cactus character' },
-  { src: '/reel_image5_3x.jpg', alt: '' },
-  { src: '/reel_image4_3x.jpg', alt: '' },
+  { src: '/reel_image3_3x.jpg', alt: 'Sitting on rocks beside a waterfall' },
+  { src: '/reel_image4_3x.jpg', alt: 'Standing by a large tree in the forest' },
 ]
 
 // Add a card here. Set external for a link outside the portfolio.
