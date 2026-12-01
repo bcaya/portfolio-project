@@ -11,10 +11,6 @@ export default function Records(){
   const [loading, setLoading] = React.useState(null)
   const [query, setQuery] = React.useState('');
 
-;
-
-// Use proxyUrl in your frontend to load the image
-<img src={proxyUrl} alt="Discogs Image" />
   React.useEffect(() => {
   
     async function loadRecords(){
