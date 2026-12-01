@@ -218,15 +218,24 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1rem;
+  padding: 0.6rem 1rem 1rem;
 }
 
-.portfolio h3 { margin: 0; }
+.portfolio .project-link {
+  display: block;
+  font: 700 1.3rem/1.2 var(--font-plain);
+}
 
-.portfolio h3 a { font: 700 1.3rem/1.2 var(--font-plain); }
+.portfolio .project-link:focus-visible { outline-offset: -3px; }
+
+.project-link h3 {
+  margin: 0;
+  padding: 1rem 1rem 0;
+  font: inherit;
+}
 
 .project-copy p {
-  margin: 0.6rem 0 1rem;
+  margin: 0 0 1rem;
   color: var(--muted);
 }
 
