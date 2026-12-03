@@ -1,127 +1,84 @@
 import React from 'react'
-import {Link, useParams, useLocation} from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import '../../../public/StylesMain'
+import RecordImage from '../components/RecordImage'
 import { fetchReleaseData } from './utils'
 
-export default function RecordDetailPage(){
-  const params = useParams();
-  const [error, setError] = React.useState(null)
-  const [loading, setLoading] = React.useState(false)
-  let location = useLocation()
- const [recordData, setRecordData ] = React.useState(location.state.recordData)
- const [dateAdded, setDateAdded] = React.useState(location.state.dateAdded)
- const [recordDetails, setRecordDetails] = React.useState(null)
+export default function RecordDetailPage() {
+  const { id } = useParams()
+  const { state } = useLocation()
+  const [result, setResult] = React.useState(null)
 
- React.useEffect(() => {
-  async function loadRecordDetails(){
-    try {
-      const data = await fetchReleaseData(`${location.state.id}`);
-      setRecordDetails(data)
-    } catch (err) {
-      setError(err)
-    } finally {
-      setLoading(false)
-    }
-  }
-  loadRecordDetails()
- },[location.state.id])
- function ImageEl(){
-  if (!recordDetails || !recordDetails.images) {
-    return <div>No images to display</div>;
-  }
-  return recordDetails.images.map((image) => {
-    return(
-        <frame-l ratio="1:1" key={image.id}>
-          <img  alt={image.type} src={image.resource_url}/>
-        </frame-l>
-     ) 
-    
+  React.useEffect(() => {
+    let active = true
+    fetchReleaseData(id).then(
+      data => { if (active) setResult({ id, data }) },
+      error => { if (active) setResult({ id, error }) },
+    )
+    return () => { active = false }
+  }, [id])
+
+  const current = result?.id === id ? result : null
+  const detail = current?.data
+  const record = state?.recordData ?? detail
+  const photos = (detail?.images ?? [])
+    .map(image => image.uri || image.resource_url || image.uri150)
+    .filter(Boolean)
+  const cover = record?.cover_image || photos[0] || record?.thumb
+  const artists = record?.artists?.map(artist => artist.name).join(', ')
+  const dateAdded = state?.dateAdded && new Date(state.dateAdded).toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   })
-}
 
-function ReleaseNotesEl(){
-  if(!recordDetails || !recordDetails.notes){
-    return <h3>No release notes</h3>
-  }
-  return <p>{recordDetails.notes}</p>
-}
- function RecordEl(){
-      const options = {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-      };
-      return <box-l borderWidth="0" key={recordData.id}>
+  return (
+    <box-l borderWidth="0">
+      <box-l borderWidth="0">
+        <Link to="/records" className="back-button">&larr; Back to collection</Link>
+      </box-l>
+      {current?.error && <p role="status">{current.error.message}</p>}
+      {!record && !current && <p role="status">Loading release details…</p>}
+      {record && (
+        <>
+          <h1>{artists ? `${artists} - ` : ''}{record.title}</h1>
+          {dateAdded && <h5>Added to my collection on {dateAdded}</h5>}
+          <sidebar-l sideWidth="18rem">
             <box-l borderWidth="0">
-            <Link 
-          to=".." //this is a link back to the relative path aka so you can go back to what you weere prev looking at. 
-          relative="path"
-          className="back-button"
-          >&larr; <span>Back to collection</span></Link>
-            </box-l> 
-      <h1>{recordData.artists[0].name} - {recordData.title}</h1>
-      <h5>Added to my collection on {new Date(dateAdded).toLocaleDateString('en-US', options)}</h5>
-      <sidebar-l sideWidth="18rem">
-        <box-l borderWidth="0">
-        <box-l borderWidth="0" padding="0">
-          <div >
-          <frame-l ratio="1:1">
-            <img  src={recordData.cover_image}/>
-          </frame-l>
-          </div>
-        </box-l>
-      <stack-l>
-      <box-l borderWidth="0">
-      <h4>Release year: {recordData.year}</h4>
-        <h3>Labels: </h3> 
-          <cluster-l>
-          {recordData.labels.map((label) => {
-        return(<button key={label.id}>{label.name}</button>)  
-        })}
-          </cluster-l>
-          <h3>Genres</h3>
-        <cluster-l>
-        {recordData.genres.map((genre) => {
-          return (<button key={genre}>{genre}</button>)
-        })}
-        </cluster-l>
-        <h3>Styles</h3>
-        <cluster-l>
-          {recordData.styles.map((style) => {
-            return (<button>{style}</button>)
-          })}
-        </cluster-l>
-        <h3>Formats</h3>
-      <cluster-l>
-      {recordData.formats[0].descriptions.map((description) => {
-        return( <button>{description}</button>)
-      })}
-      </cluster-l>
-      </box-l>
-      </stack-l>
-        </box-l>
-      <box-l borderWidth="0">
-        <p>Release Photos</p>
-      <reel-l itemWidth="15rem">
-      <ImageEl/>
-    </reel-l>
-        <h3>Release Notes</h3>
-        <ReleaseNotesEl/>
-
-      </box-l>
-      </sidebar-l>
-      </box-l>
-}
- if(loading){
-  return <h1>Loading...</h1>
+              <frame-l ratio="1:1">
+                <RecordImage src={cover} alt={`Cover art for ${record.title}`} loading="eager" />
+              </frame-l>
+              <h4>Release year: {record.year || 'Unknown'}</h4>
+              <ReleaseTags title="Labels" values={record.labels?.map(label => label.name)} />
+              <ReleaseTags title="Genres" values={record.genres} />
+              <ReleaseTags title="Styles" values={record.styles} />
+              <ReleaseTags title="Formats" values={record.formats?.flatMap(format => format.descriptions ?? [])} />
+            </box-l>
+            <box-l borderWidth="0">
+              <h2>Release photos</h2>
+              {photos.length > 0 ? (
+                <reel-l itemWidth="15rem">
+                  {photos.map((url, index) => (
+                    <frame-l ratio="1:1" key={`${url}-${index}`}>
+                      <RecordImage src={url} alt={`Release photo ${index + 1} for ${record.title}`} />
+                    </frame-l>
+                  ))}
+                </reel-l>
+              ) : <p>{current ? 'No release photos available.' : 'Loading release photos…'}</p>}
+              <h3>Release notes</h3>
+              <p>{detail?.notes || (current ? 'No release notes available.' : 'Loading release notes…')}</p>
+            </box-l>
+          </sidebar-l>
+        </>
+      )}
+    </box-l>
+  )
 }
 
-
-if(error){
-  return <h1>There was an error: {error.message}</h1>
-}
- return (
-  <box-l borderWidth="0">
-    <RecordEl/>
-  </box-l>
-  
- )
+function ReleaseTags({ title, values = [] }) {
+  if (values.length === 0) return null
+  return (
+    <>
+      <h3>{title}</h3>
+      <cluster-l>{[...new Set(values)].map(value => <span key={value}>{value}</span>)}</cluster-l>
+    </>
+  )
 }

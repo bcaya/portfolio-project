@@ -2,6 +2,7 @@ import React from 'react'
 import {Link} from 'react-router-dom'
 import '../../../public/StylesMain'
 import { fetchFromDiscogs } from './utils'
+import RecordImage from '../components/RecordImage'
 import { PacmanLoader } from 'react-spinners'
 export default function Records(){
   const [records, setRecords] = React.useState([])
@@ -64,10 +65,6 @@ function sortRecords(option) {
   }
   setFilteredRecords(sortedRecords);
 }
-const getProxyImageUrl = (imageUrl) => {
-  return `https://www.bobbycaya.com/proxy-image?url=${encodeURIComponent(imageUrl)}`;
-};
-
 return(
 <box-l  borderWidth="0">
   <stack-l space="var(--s-5)">
@@ -107,7 +104,7 @@ return(
                       id: record.basic_information.id
               }}>
         <div className="record-image">
-        <frame-l ratio="1:1"><img crossorigin='anonymous' src={getProxyImageUrl(record.basic_information.cover_image)} alt={record.basic_information.title}/></frame-l>
+        <frame-l ratio="1:1"><RecordImage src={record.basic_information.thumb || record.basic_information.cover_image} alt="" /></frame-l>
         </div>
         <stack-l className="record-text" space="var(--s-5)">
         <span className="record-title">{record.basic_information.title}</span>

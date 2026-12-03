@@ -301,3 +301,11 @@ text-decoration: underline solid var(--color-accent);
 .separator a:hover{
   color: var(--color-pink);
 }
+.record-image-placeholder {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  place-items: center;
+  text-align: center;
+  background: #8882;
+}

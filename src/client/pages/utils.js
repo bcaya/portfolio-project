@@ -1,31 +1,29 @@
+import axios from 'axios'
 
-import axios from "axios";
+const pending = new Map()
 
-const baseUrl = import.meta.env.VITE_REACT_APP_API_URL;
-export const fetchFromDiscogs = async (endpoint, params) => {
-    
-  try {
-      const response = await axios.get(`https://portfolio-project-j1vy.onrender.com/api/records`, {
-          params: params,
-      });
-      return response;
-  } catch (error) {
-      console.error("Error fetching data from Discogs API:", error);
-      throw error;
+function fetchRecord(url) {
+  if (!pending.has(url)) {
+    const request = axios.get(url, { timeout: 15000 })
+      .catch(error => {
+        throw new Error(error.response?.data?.error || 'Could not reach the record collection. Please try again.')
+      })
+      .finally(() => pending.delete(url))
+    pending.set(url, request)
   }
-};
+  return pending.get(url)
+}
 
-export async function fetchReleaseData(endpoint ="") {
-    try {
-        const response = await axios.get(`https://portfolio-project-j1vy.onrender.com/api/records/${endpoint}`);
-        return response.data;
-    } catch (error) {
-        console.error("Error fetching data from Discogs API:", error);
-        throw error;
-    }
-  };
+export function fetchFromDiscogs() {
+  return fetchRecord('/api/records')
+}
 
-  export async function fetchLastFmData(){
+export async function fetchReleaseData(id) {
+  const response = await fetchRecord(`/api/records/${encodeURIComponent(id)}`)
+  return response.data
+}
+
+export async function fetchLastFmData(){
     try{
         const response = await axios.get('http://localhost:3000/api/lastfm')
         return response
