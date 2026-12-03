@@ -22,7 +22,7 @@ export default function RecordDetailPage() {
   const detail = current?.data
   const record = state?.recordData ?? detail
   const photos = (detail?.images ?? [])
-    .map(image => image.uri || image.resource_url || image.uri150)
+    .map(image => image.uri || image.uri150 || image.resource_url)
     .filter(Boolean)
   const cover = record?.cover_image || photos[0] || record?.thumb
   const artists = record?.artists?.map(artist => artist.name).join(', ')
