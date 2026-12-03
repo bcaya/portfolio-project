@@ -9,7 +9,8 @@ export default function RecordImage({ src, alt, loading = 'lazy' }) {
 
   return (
     <img
-      src={`/proxy-image?url=${encodeURIComponent(src)}`}
+      src={src}
+      referrerPolicy="no-referrer"
       alt={alt}
       loading={loading}
       decoding="async"
